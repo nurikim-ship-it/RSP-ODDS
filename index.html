@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>알려줘도 지는 가위바위보!</title>
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+  <!-- ===== 시작 화면 ===== -->
+  <div class="start-screen" id="startScreen">
+    <h1 class="start-title">🎲 알려줘도 지는 가위바위보 🎲</h1>
+    <p class="start-desc">안내: 본 게임은 확률을 공개합니다.</p>
+    <p class="start-sub">그럼에도 불구하고 대부분 지십니다.</p>
+    <div class="start-rules">
+      <div class="rule">✅ 승리 = 100점 (연승 보너스 +2%씩 복리)</div>
+      <div class="rule">➖ 무승부 = 0점 (연승 초기화)</div>
+      <div class="rule">💀 패배 = 게임 오버</div>
+    </div>
+    <button class="btn-start" id="btnStart">도전하기</button>
+    <button class="btn-ranking" id="btnShowRanking">랭킹 보기</button>
+  </div>
+
+  <!-- ===== 전술 공개 + 카운트다운 화면 ===== -->
+  <div class="strategy-screen" id="strategyScreen" style="display: none;">
+    <div class="strategy-npc" id="strategyNpc">🎲</div>
+    <div class="strategy-npc-name" id="strategyNpcName">도박사</div>
+    <div class="strategy-bubble" id="strategyBubble">
+      나는 60% 확률로 ✌️만 낼 거야!
+    </div>
+    <div class="strategy-countdown" id="strategyCountdown">3</div>
+    <div class="strategy-hint">확률을 읽고 전략을 세우세요!</div>
+  </div>
+
+  <!-- ===== 게임 화면 ===== -->
+  <div class="game-container" id="gameContainer" style="display: none;">
+
+    <!-- 상단: 정보 표시 -->
+    <div class="info-bar">
+      <div class="round">라운드 <span id="round">1</span></div>
+      <div class="score">점수 <span id="score">0</span></div>
+      <div class="chain">연승 <span id="chain">0</span>🔥 <span class="bonus-pct" id="bonus"></span></div>
+    </div>
+
+    <!-- 중앙: NPC 영역 -->
+    <div class="npc-area">
+      <div class="speech-bubble" id="speechBubble">
+        나는 60% 확률로 ✌️만 낼 거야!
+      </div>
+      <div class="npc">
+        <div class="npc-avatar" id="npcAvatar">🎲</div>
+        <div class="npc-name" id="npcName">도박사</div>
+      </div>
+      <div class="npc-hand" id="npcHand">✊</div>
+    </div>
+
+    <!-- 구분선: VS -->
+    <div class="vs">VS</div>
+
+    <!-- 타이머 바 -->
+    <div class="timer-bar-container">
+      <div class="timer-bar" id="timerBar"></div>
+    </div>
+
+    <!-- 하단: 플레이어 버튼 영역 -->
+    <div class="player-area">
+      <p class="player-label">당신의 선택!</p>
+      <div class="buttons">
+        <button class="btn btn-scissor" id="btnScissor">✌️<br><span>가위</span></button>
+        <button class="btn btn-rock" id="btnRock">✊<br><span>바위</span></button>
+        <button class="btn btn-paper" id="btnPaper">🖐️<br><span>보</span></button>
+      </div>
+    </div>
+
+    <!-- 가위바위보 카운트다운 오버레이 -->
+    <div class="countdown" id="countdown" style="display: none;">
+      <span id="countdownText">가위!</span>
+    </div>
+
+  </div>
+
+  <!-- ===== 결과 화면 ===== -->
+  <div class="result-screen" id="resultScreen" style="display: none;">
+    <canvas class="confetti-canvas" id="confettiCanvas"></canvas>
+    <div class="result-content">
+      <div class="result-icon" id="resultIcon">🎉</div>
+      <div class="result-title" id="resultTitle">게임 종료!</div>
+      <div class="result-score-label">최종 점수</div>
+      <div class="result-score" id="resultScore">0</div>
+      <div class="result-detail" id="resultDetail">0라운드 생존</div>
+      <div class="nickname-area" id="nicknameArea">
+        <input type="text" class="nickname-input" id="nicknameInput" placeholder="닉네임 입력" maxlength="10">
+        <button class="btn-save-score" id="btnSaveScore">점수 등록</button>
+      </div>
+      <div class="result-buttons">
+        <button class="btn-start btn-retry" id="btnRetry">다시 도전하기</button>
+        <button class="btn-ranking btn-ranking-result" id="btnResultRanking">랭킹 보기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 랭킹 화면 ===== -->
+  <div class="ranking-screen" id="rankingScreen" style="display: none;">
+    <div class="ranking-content">
+      <h2 class="ranking-title">🏆 랭킹 보드</h2>
+      <div class="ranking-list" id="rankingList"></div>
+      <button class="btn-start btn-back" id="btnBackToStart">돌아가기</button>
+    </div>
+  </div>
+
+  <script src="script.js?v=3"></script>
+</body>
+</html>
